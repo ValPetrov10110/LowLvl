@@ -639,7 +639,7 @@ git commit -m "feat(web): scaffold Next.js 15 app with TS + App Router"
 - Create: `biome.json` (root)
 - Modify: `package.json` (root) — already includes biome dep from Task 1
 
-- [ ] **Step 1: Verify Biome is installed**
+- [x] **Step 1: Verify Biome is installed**
 
 ```bash
 pnpm biome --version
@@ -647,7 +647,7 @@ pnpm biome --version
 
 Expected: `2.x.x` (it was installed as a workspace root devDep in Task 1).
 
-- [ ] **Step 2: Initialize Biome config**
+- [x] **Step 2: Initialize Biome config**
 
 Create `biome.json`:
 
@@ -716,7 +716,7 @@ Create `biome.json`:
 
 > 💡 **Why `noConsoleLog: warn`:** lets us iterate without the linter screaming, but every `console.log` shows up in CI noise so we clean them up before merging. Production code should use a real logger (Sprint 11).
 
-- [ ] **Step 3: Run Biome to format the existing scaffold**
+- [x] **Step 3: Run Biome to format the existing scaffold**
 
 ```bash
 pnpm biome check --write .
@@ -724,7 +724,7 @@ pnpm biome check --write .
 
 Expected: a handful of files reformatted (Next.js's scaffold uses semicolon-less style; we override). No lint errors.
 
-- [ ] **Test: Biome runs cleanly**
+- [x] **Test: Biome runs cleanly**
 
 ```bash
 pnpm check        # exit code 0
@@ -733,7 +733,7 @@ pnpm format:check # exit code 0
 
 Expected: zero errors, zero warnings. If a few files reformat, that's fine — the previous step already wrote them.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add .
@@ -747,7 +747,7 @@ git commit -m "chore: configure Biome (lint + format)"
 **Files:**
 - Modify: `apps/web/app/layout.tsx`
 
-- [ ] **Step 1: Install Geist**
+- [x] **Step 1: Install Geist**
 
 ```bash
 cd /home/Valentin/Coding/LowLvl
