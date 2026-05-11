@@ -624,7 +624,7 @@ pnpm --filter @lowlvl/web dev
 
 Open http://localhost:3000 in a browser. Expected: the default Next.js starter page renders. Stop the server.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add .
