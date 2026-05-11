@@ -381,7 +381,7 @@ AUTH_SECRET="replace-me-with-openssl-rand-base64-32"
 AUTH_URL="http://localhost:3000"
 ```
 
-- [ ] **Step 7: Create the shared TypeScript base config**
+- [x] **Step 7: Create the shared TypeScript base config**
 
 Create `tsconfig.base.json`:
 
@@ -410,7 +410,7 @@ Create `tsconfig.base.json`:
 
 > 💡 **Why `noUncheckedIndexedAccess`:** when you do `arr[0]`, TS will give you `T | undefined`. This catches a class of "I thought it was defined" bugs that systems-grade engineers care about. Worth the friction.
 
-- [ ] **Step 8: Create the README skeleton**
+- [x] **Step 8: Create the README skeleton**
 
 Create `README.md`:
 
@@ -459,7 +459,7 @@ Next.js 15 · React 19 · TypeScript · Tailwind v4 · shadcn/ui · Geist · Pos
 TBD.
 ```
 
-- [ ] **Step 9: Install workspace-level dev dependencies**
+- [x] **Step 9: Install workspace-level dev dependencies**
 
 ```bash
 pnpm install
@@ -467,7 +467,7 @@ pnpm install
 
 Expected: `node_modules/` and `pnpm-lock.yaml` created at the root. No errors. (You'll see "WARN" lines about empty workspace packages — that's fine.)
 
-- [ ] **Test: workspace is sound**
+- [x] **Test: workspace is sound**
 
 Run from the repo root:
 
@@ -480,7 +480,7 @@ test -d node_modules && echo "deps installed" || echo "MISSING"
 
 Expected: every file listed, both versions print, `deps installed`. No errors.
 
-- [ ] **Step 10: Commit**
+- [x] **Step 10: Commit**
 
 ```bash
 git add .
@@ -497,7 +497,7 @@ git commit -m "chore: initialize monorepo skeleton (pnpm + turborepo)"
 - Modify: `apps/web/tsconfig.json`
 - Create: `apps/web/next.config.ts`
 
-- [ ] **Step 1: Scaffold with create-next-app**
+- [x] **Step 1: Scaffold with create-next-app**
 
 ```bash
 cd /home/Valentin/Coding/LowLvl
@@ -517,7 +517,7 @@ pnpm dlx create-next-app@latest apps/web \
 
 Expected: `apps/web/` populated with a Next.js 15 starter.
 
-- [ ] **Step 2: Replace the app's `package.json` with our scripts**
+- [x] **Step 2: Replace the app's `package.json` with our scripts**
 
 Open `apps/web/package.json` and replace its `scripts`, add `db:*` scripts. The full file should be:
 
@@ -556,7 +556,7 @@ Open `apps/web/package.json` and replace its `scripts`, add `db:*` scripts. The 
 
 > 💡 **Why `@lowlvl/web`:** scoped name reserves the namespace and helps grep distinguish our packages from third-party ones in `pnpm-lock.yaml`.
 
-- [ ] **Step 3: Update `apps/web/tsconfig.json` to extend the base**
+- [x] **Step 3: Update `apps/web/tsconfig.json` to extend the base**
 
 Replace `apps/web/tsconfig.json` with:
 
@@ -574,7 +574,7 @@ Replace `apps/web/tsconfig.json` with:
 }
 ```
 
-- [ ] **Step 4: Convert `next.config.js` → `next.config.ts`**
+- [x] **Step 4: Convert `next.config.js` → `next.config.ts`**
 
 If `apps/web/next.config.js` exists, delete it. Create `apps/web/next.config.ts`:
 
@@ -593,7 +593,7 @@ export default nextConfig;
 
 > 💡 **Why `typedRoutes`:** Next.js generates a typed `Route<>` union so `<Link href="/dashbord">` (typo) fails at compile time. Free safety.
 
-- [ ] **Step 5: Install dependencies from the workspace root**
+- [x] **Step 5: Install dependencies from the workspace root**
 
 ```bash
 cd /home/Valentin/Coding/LowLvl
@@ -602,7 +602,7 @@ pnpm install
 
 Expected: dependencies installed under `apps/web/node_modules` AND deduped at the root.
 
-- [ ] **Step 6: Verify the app boots**
+- [x] **Step 6: Verify the app boots**
 
 ```bash
 pnpm --filter @lowlvl/web dev
@@ -610,7 +610,7 @@ pnpm --filter @lowlvl/web dev
 
 Expected: Next.js dev server starts on http://localhost:3000. Browser should show the default Next.js starter page. Stop the server (Ctrl-C).
 
-- [ ] **Test: app boots and typechecks**
+- [x] **Test: app boots and typechecks**
 
 ```bash
 pnpm --filter @lowlvl/web typecheck   # exit code 0, no errors
