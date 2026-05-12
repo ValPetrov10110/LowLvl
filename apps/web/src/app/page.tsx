@@ -1,9 +1,9 @@
-export default function Home() {
+import { Button } from "@/components/ui/button";
+
+export default function Page() {
   return (
-    <main className="flex min-h-screen items-center justify-center p-8">
-      <p className="font-mono text-sm text-foreground-muted">
-        LowLvl — design tokens online.
-      </p>
+    <main className="min-h-screen flex items-center justify-center">
+      <Button variant="default">click me</Button>
     </main>
   );
 }

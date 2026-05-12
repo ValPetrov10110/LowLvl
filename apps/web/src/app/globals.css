@@ -1,39 +1,58 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
 
 /* =====================================================================
-   LowLvl design tokens
-   Locked decisions: deep near-black background + terminal-green accent +
-   Geist Sans display / Geist Mono signature. See SPRINT_1.md + brainstorm
-   plan for full rationale.
+   LowLvl design tokens — single source of truth
+   Locked decisions: deep near-black surface, terminal-green accent,
+   Geist Sans display / Geist Mono signature. We expose these under
+   shadcn's expected variable names so shadcn/Base UI primitives
+   (Button, Card, …) render with the locked palette out of the box.
+   App is dark-only: :root and .dark hold the same values.
    ===================================================================== */
 
-@theme {
-  /* Surfaces */
-  --color-background: #0a0a0a;
-  --color-surface: #141414;
-  --color-surface-hover: #1a1a1a;
-  --color-border: #262626;
+@theme inline {
+  /* Surfaces & text */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  /* Action colors */
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+
+  /* Lines & focus */
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* LowLvl-only tokens (not part of shadcn's set) */
+  --color-surface: var(--card);
+  --color-surface-hover: var(--muted);
   --color-border-strong: #3a3a3a;
-
-  /* Text */
-  --color-foreground: #ededed;
-  --color-foreground-muted: #888888;
+  --color-foreground-muted: var(--muted-foreground);
   --color-foreground-subtle: #555555;
-
-  /* Accent — terminal green */
-  --color-accent: #22ff88;
   --color-accent-hover: #4dffa0;
   --color-accent-muted: #1a8e57;
-  --color-accent-foreground: #0a0a0a;
-
-  /* Semantic */
-  --color-destructive: #ff5e5e;
   --color-success: #22ff88;
   --color-warning: #ffb800;
 
   /* Fonts — variables come from next/font in layout.tsx */
   --font-sans: var(--font-geist-sans, ui-sans-serif, system-ui, sans-serif);
   --font-mono: var(--font-geist-mono, ui-monospace, "SFMono-Regular", Menlo, monospace);
+  --font-heading: var(--font-geist-sans, ui-sans-serif, system-ui, sans-serif);
 
   /* Type scale */
   --text-xs: 0.75rem;
@@ -55,17 +74,69 @@
 }
 
 /* =====================================================================
+   Raw color values — locked LowLvl palette.
+   Both :root and .dark hold identical values (dark-only app); the .dark
+   block exists so shadcn primitives' `dark:` variants still fire when
+   the .dark class is on <html>.
+   ===================================================================== */
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --card: #141414;
+  --card-foreground: #ededed;
+  --popover: #141414;
+  --popover-foreground: #ededed;
+  --primary: #22ff88;
+  --primary-foreground: #0a0a0a;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #ededed;
+  --muted: #1a1a1a;
+  --muted-foreground: #888888;
+  --accent: #1a1a1a;
+  --accent-foreground: #ededed;
+  --destructive: #ff5e5e;
+  --border: #262626;
+  --input: #262626;
+  --ring: #22ff88;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --card: #141414;
+  --card-foreground: #ededed;
+  --popover: #141414;
+  --popover-foreground: #ededed;
+  --primary: #22ff88;
+  --primary-foreground: #0a0a0a;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #ededed;
+  --muted: #1a1a1a;
+  --muted-foreground: #888888;
+  --accent: #1a1a1a;
+  --accent-foreground: #ededed;
+  --destructive: #ff5e5e;
+  --border: #262626;
+  --input: #262626;
+  --ring: #22ff88;
+}
+
+/* =====================================================================
    Global resets / page chrome
    ===================================================================== */
 
 html {
-  background-color: var(--color-background);
+  background-color: var(--background);
   color-scheme: dark;
 }
 
 body {
   min-height: 100vh;
-  font-feature-settings: "ss01" on, "cv11" on; /* Geist's preferred openings */
+  font-feature-settings:
+    "ss01" on,
+    "cv11" on;
 }
 
 /* Subtle background grain — applied to body for the locked aesthetic */
@@ -82,22 +153,37 @@ body::before {
 
 /* Selection — terminal-green tint */
 ::selection {
-  background-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
-  color: var(--color-foreground);
+  background-color: color-mix(in srgb, var(--primary) 35%, transparent);
+  color: var(--foreground);
 }
 
-/* Cursor blink keyframe (used by the marketing hero and mono badges) */
+/* Cursor blink keyframe (used by marketing hero and mono badges) */
 @keyframes blink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
 }
 
 .cursor-blink::after {
   content: "▍";
   margin-left: 0.1em;
   animation: blink 1.05s steps(1, end) infinite;
-  color: var(--color-accent);
+  color: var(--primary);
 }
 
-/* Tailwind variant helper: dark is the default */
-@variant dark (&:where(.light *));
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}

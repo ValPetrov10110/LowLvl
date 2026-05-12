@@ -1023,7 +1023,7 @@ Open http://localhost:3000 → DevTools:
 
 Stop the server.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add .
@@ -1040,7 +1040,7 @@ git commit -m "feat(web): Tailwind v4 + design tokens (terminal-green, deep near
 - Create: `apps/web/components/ui/card.tsx`
 - Create: `apps/web/lib/utils.ts`
 
-- [ ] **Step 1: Initialize shadcn**
+- [x] **Step 1: Initialize shadcn**
 
 ```bash
 cd /home/Valentin/Coding/LowLvl/apps/web
@@ -1060,7 +1060,7 @@ Answer prompts:
 
 > If the CLI complains about Tailwind v4 / config detection, accept its proposed mitigations. The end state we need: `components.json` exists with the aliases above; `lib/utils.ts` exists with a `cn()` helper.
 
-- [ ] **Step 2: Add Button and Card primitives**
+- [x] **Step 2: Add Button and Card primitives**
 
 ```bash
 pnpm dlx shadcn@latest add button card
@@ -1068,7 +1068,7 @@ pnpm dlx shadcn@latest add button card
 
 This creates `components/ui/button.tsx` and `components/ui/card.tsx`.
 
-- [ ] **Step 3: Verify `lib/utils.ts` has `cn()`**
+- [x] **Step 3: Verify `lib/utils.ts` has `cn()`**
 
 Open `apps/web/lib/utils.ts`. It should look like:
 
