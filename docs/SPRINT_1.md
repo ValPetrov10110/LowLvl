@@ -1395,7 +1395,7 @@ chmod +x scripts/db-reset.sh
 
 > ⚠️ **Read once:** `db-reset.sh` deletes the local volume. Never run this against a non-local DB. There is no warning prompt because local-only.
 
-- [ ] **Step 5: Run `db-up` and verify**
+- [x] **Step 5: Run `db-up` and verify**
 
 ```bash
 pnpm db:up
@@ -1413,7 +1413,7 @@ Expected: a Postgres version string.
 
 > ⚠️ **If `pnpm db:up` exits with "Bind for 0.0.0.0:5433 failed: port is already allocated":** something else now owns 5433 too. Check `docker ps --format "table {{.Names}}\t{{.Ports}}"` and `ss -tlnp | grep 5433`. Either stop the offender, or bump LowLvl one more port (e.g., `5434:5432` in compose + `.env`). If `pnpm db:up` fails partway, a stale container in `Created` state will block retries — clean it with `docker rm lowlvl-postgres` before re-running.
 
-- [ ] **Step 6: Copy `.env.example` → `.env`**
+- [x] **Step 6: Copy `.env.example` → `.env`**
 
 ```bash
 cp .env.example .env
@@ -1427,7 +1427,7 @@ echo "AUTH_SECRET=\"$(openssl rand -base64 32)\"" >> .env
 
 > ⚠️ Make sure `.env` is in `.gitignore` (it is — Task 1).
 
-- [ ] **Test: Postgres is up and reachable**
+- [x] **Test: Postgres is up and reachable**
 
 ```bash
 docker ps | grep lowlvl-postgres                                         # one row, status "Up", healthy
@@ -1440,7 +1440,7 @@ test -x scripts/db-up.sh && test -x scripts/db-down.sh && test -x scripts/db-res
 
 Expected: every check passes; `scripts executable` printed.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add .
