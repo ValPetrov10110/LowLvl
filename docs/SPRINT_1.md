@@ -372,7 +372,7 @@ Create `.env.example`:
 
 ```bash
 # Local Postgres (matches docker/docker-compose.yml)
-DATABASE_URL="postgresql://lowlvl:lowlvl@localhost:5432/lowlvl"
+DATABASE_URL="postgresql://lowlvl:lowlvl@localhost:5433/lowlvl"
 
 # Auth.js secret (generate one with: openssl rand -base64 32)
 AUTH_SECRET="replace-me-with-openssl-rand-base64-32"
@@ -1083,7 +1083,7 @@ export function cn(...inputs: ClassValue[]) {
 
 > 💡 **Why `cn()`:** combines conditional class composition (`clsx`) with Tailwind class deduping (`twMerge`). Every shadcn component uses it. You'll write `cn("base-class", condition && "extra")` a thousand times.
 
-- [ ] **Step 4: Re-run Biome formatting**
+- [x] **Step 4: Re-run Biome formatting**
 
 shadcn-generated files don't follow our style. Fix:
 
@@ -1092,7 +1092,7 @@ cd /home/Valentin/Coding/LowLvl
 pnpm biome check --write apps/web
 ```
 
-- [ ] **Step 5: Smoke-test Button by replacing the home page temporarily**
+- [x] **Step 5: Smoke-test Button by replacing the home page temporarily**
 
 Open `apps/web/src/app/page.tsx` (the default starter). Replace its contents with:
 
@@ -1116,7 +1116,7 @@ pnpm --filter @lowlvl/web dev
 
 Expected: a single styled button on a dark page. Stop the server.
 
-- [ ] **Test: shadcn primitives compile and render**
+- [x] **Test: shadcn primitives compile and render**
 
 ```bash
 ls apps/web/components/ui/button.tsx apps/web/components/ui/card.tsx apps/web/lib/utils.ts
@@ -1132,7 +1132,7 @@ pnpm --filter @lowlvl/web dev
 
 Open http://localhost:3000 — the styled `click me` button is centered on the dark page, hovers correctly. Stop the server.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add .
@@ -1149,7 +1149,7 @@ git commit -m "feat(web): install shadcn/ui (button + card primitives)"
 - Delete: `apps/web/src/app/page.tsx` (the default starter — we replaced its content in Task 6; now we move to route groups)
 - Create: `apps/web/components/marketing/hero.tsx`
 
-- [ ] **Step 1: Delete the default top-level page**
+- [x] **Step 1: Delete the default top-level page**
 
 Route group `(marketing)` will own the landing page. Remove the root `app/page.tsx`:
 
@@ -1157,7 +1157,7 @@ Route group `(marketing)` will own the landing page. Remove the root `app/page.t
 rm apps/web/src/app/page.tsx
 ```
 
-- [ ] **Step 2: Create the marketing route group layout**
+- [x] **Step 2: Create the marketing route group layout**
 
 Create `apps/web/src/app/(marketing)/layout.tsx`:
 
@@ -1173,7 +1173,7 @@ export default function MarketingLayout({
 
 > 💡 **Why a near-empty layout:** route groups need a layout file to define them. Even though we don't add chrome yet, having the layout file in place means we can add a marketing-only navbar in a later sprint without restructuring.
 
-- [ ] **Step 3: Create the hero component**
+- [x] **Step 3: Create the hero component**
 
 Create `apps/web/components/marketing/hero.tsx`:
 
@@ -1234,7 +1234,7 @@ export function Hero() {
 
 > 💡 **Why monospace section labels at the bottom:** the locked "monospace-as-signature" rule says system labels live in mono. The teaser of upcoming sections (§7, §9, §15) hints at the full path without committing to specifics.
 
-- [ ] **Step 4: Create the landing page**
+- [x] **Step 4: Create the landing page**
 
 Create `apps/web/src/app/(marketing)/page.tsx`:
 
@@ -1263,25 +1263,25 @@ Open http://localhost:3000. You should see:
 
 Stop the server.
 
-- [ ] **Test: landing page renders the locked aesthetic**
+- [x] **Test: landing page renders the locked aesthetic**
 
 ```bash
 pnpm --filter @lowlvl/web dev
 ```
 
 Open http://localhost:3000. Visual checklist:
-- [ ] Tagline `From code to CPU.` is the dominant headline; `CPU.` is terminal-green.
-- [ ] Cursor blink animates on `CPU.` (~1s cadence, not faster).
-- [ ] Monospace `> LowLvl // build 0.1` tag visible above the headline.
-- [ ] Sub-headline with inline `gcc` / `gdb` in mono.
-- [ ] Two CTAs: green-tinted `Start the path` (links to `/auth/signin`), ghost `Open dashboard` (links to `/dashboard`).
-- [ ] Faint blueprint grid behind the hero (very low opacity).
-- [ ] Monospace section preview `§1 // hello, c · §7 // strings · §9 // memory · §15 // allocator` below the CTAs.
-- [ ] Console: no hydration warnings, no class-not-found Tailwind errors.
+- [x] Tagline `From code to CPU.` is the dominant headline; `CPU.` is terminal-green.
+- [x] Cursor blink animates on `CPU.` (~1s cadence, not faster).
+- [x] Monospace `> LowLvl // build 0.1` tag visible above the headline.
+- [x] Sub-headline with inline `gcc` / `gdb` in mono.
+- [x] Two CTAs: green-tinted `Start the path` (links to `/auth/signin`), ghost `Open dashboard` (links to `/dashboard`).
+- [x] Faint blueprint grid behind the hero (very low opacity).
+- [x] Monospace section preview `§1 // hello, c · §7 // strings · §9 // memory · §15 // allocator` below the CTAs.
+- [x] Console: no hydration warnings, no class-not-found Tailwind errors.
 
 Stop the server.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add .
@@ -1298,7 +1298,7 @@ git commit -m "feat(web): marketing landing page with locked aesthetic"
 - Create: `scripts/db-down.sh`
 - Create: `scripts/db-reset.sh`
 
-- [ ] **Step 1: Create the compose file**
+- [x] **Step 1: Create the compose file**
 
 Create `docker/docker-compose.yml`:
 
@@ -1313,7 +1313,10 @@ services:
       POSTGRES_PASSWORD: lowlvl
       POSTGRES_DB: lowlvl
     ports:
-      - "5432:5432"
+      # Host 5433 → container 5432. Host port shifted off the canonical 5432
+      # so this stack can coexist with other local Postgres instances (host
+      # installs, other Docker projects). Internal port stays 5432.
+      - "5433:5432"
     volumes:
       - ./postgres-data:/var/lib/postgresql/data
     healthcheck:
@@ -1327,7 +1330,7 @@ services:
 
 > 💡 **Why the volume is local (`./postgres-data`):** keeps the data inside the repo's `docker/` folder (gitignored). When you want a true clean slate, just `rm -rf docker/postgres-data` after stopping. Beats hunting down Docker named volumes.
 
-- [ ] **Step 2: Create the up script**
+- [x] **Step 2: Create the up script**
 
 Create `scripts/db-up.sh`:
 
@@ -1341,7 +1344,7 @@ echo "Waiting for postgres to be ready..."
 until docker exec lowlvl-postgres pg_isready -U lowlvl >/dev/null 2>&1; do
   sleep 1
 done
-echo "Postgres ready on localhost:5432 (user=lowlvl db=lowlvl)"
+echo "Postgres ready on localhost:5433 (user=lowlvl db=lowlvl)"
 ```
 
 Make it executable:
@@ -1350,7 +1353,7 @@ Make it executable:
 chmod +x scripts/db-up.sh
 ```
 
-- [ ] **Step 3: Create the down script**
+- [x] **Step 3: Create the down script**
 
 Create `scripts/db-down.sh`:
 
@@ -1367,7 +1370,7 @@ echo "Postgres stopped."
 chmod +x scripts/db-down.sh
 ```
 
-- [ ] **Step 4: Create the reset script**
+- [x] **Step 4: Create the reset script**
 
 Create `scripts/db-reset.sh`:
 
@@ -1398,13 +1401,17 @@ chmod +x scripts/db-reset.sh
 pnpm db:up
 ```
 
-Expected: container starts, "Postgres ready on localhost:5432" printed. Verify via:
+Expected: container starts, "Postgres ready on localhost:5433" printed. Verify via:
 
 ```bash
 docker exec -it lowlvl-postgres psql -U lowlvl -d lowlvl -c "SELECT version();"
 ```
 
 Expected: a Postgres version string.
+
+> 💡 **Why host port 5433 (not 5432):** the canonical Postgres port is 5432, but it's commonly already bound by a host Postgres install, a stopped-but-leftover container from another project, or another Docker compose stack. Mapping host `5433` → container `5432` lets LowLvl coexist with any of those without conflict. Inside the container Postgres still listens on 5432, so the postgres image's defaults and any future container-to-container reference (e.g., a sibling service in the same compose network) keep working unchanged. The `DATABASE_URL` in `.env.example` is set to `localhost:5433` to match.
+
+> ⚠️ **If `pnpm db:up` exits with "Bind for 0.0.0.0:5433 failed: port is already allocated":** something else now owns 5433 too. Check `docker ps --format "table {{.Names}}\t{{.Ports}}"` and `ss -tlnp | grep 5433`. Either stop the offender, or bump LowLvl one more port (e.g., `5434:5432` in compose + `.env`). If `pnpm db:up` fails partway, a stale container in `Created` state will block retries — clean it with `docker rm lowlvl-postgres` before re-running.
 
 - [ ] **Step 6: Copy `.env.example` → `.env`**
 
@@ -1426,7 +1433,7 @@ echo "AUTH_SECRET=\"$(openssl rand -base64 32)\"" >> .env
 docker ps | grep lowlvl-postgres                                         # one row, status "Up", healthy
 docker exec lowlvl-postgres pg_isready -U lowlvl                         # "accepting connections"
 docker exec -it lowlvl-postgres psql -U lowlvl -d lowlvl -c "SELECT 1;"  # returns 1
-grep DATABASE_URL .env                                                   # exists, points to localhost:5432
+grep DATABASE_URL .env                                                   # exists, points to localhost:5433
 grep -E "^AUTH_SECRET=\".{40,}\"$" .env                                  # non-empty (base64 of 32 bytes ≈ 44 chars)
 test -x scripts/db-up.sh && test -x scripts/db-down.sh && test -x scripts/db-reset.sh && echo "scripts executable"
 ```
@@ -3082,8 +3089,11 @@ If all the above pass, Sprint 1 is **done**.
 ### "Cannot find module 'geist/font/sans'"
 You forgot to install `geist`. Run `pnpm --filter @lowlvl/web add geist`.
 
-### Postgres won't start: "port 5432 already in use"
-Another Postgres instance is bound. Either stop it, or change the port in `docker/docker-compose.yml` and in your `.env`'s `DATABASE_URL`.
+### Postgres won't start: "port 5433 already in use"
+Another Postgres instance is bound to the host port. Identify the owner with `docker ps --format "table {{.Names}}\t{{.Ports}}"` (another project's container) or `ss -tlnp | grep 5433` (a host-level process). Either stop the offender, or bump LowLvl's host port one more (e.g., `5434:5432` in `docker/docker-compose.yml`) and update `.env`'s `DATABASE_URL` to match. The container's internal port stays 5432 in all cases.
+
+### `pnpm db:up` fails and leaves a stale "Created" container
+If `docker compose up` fails partway (port conflict, image pull failure, permissions), a `lowlvl-postgres` container can be left in `Created` state. Subsequent `pnpm db:up` will fail with "container already exists". Clean it with `docker rm lowlvl-postgres`, then re-run.
 
 ### `pnpm db:push` errors "DATABASE_URL is required"
 The Drizzle config loads `../../.env`. Make sure you're running it from `apps/web/` and that the root `.env` exists. Run `cat ../../.env | head -1` to confirm.

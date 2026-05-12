@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: lowlvl-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: lowlvl
+      POSTGRES_PASSWORD: lowlvl
+      POSTGRES_DB: lowlvl
+    ports:
+      # Host 5433 → container 5432. Host port shifted off the canonical 5432 to
+      # avoid conflicts with other local Postgres instances. Internal port stays
+      # 5432 so the postgres image's defaults and intra-Docker references work.
+      - "5433:5432"
+    volumes:
+      - ./postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lowlvl"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
