@@ -745,7 +745,7 @@ git commit -m "chore: configure Biome (lint + format)"
 ### Task 4 — Configure Geist fonts via `next/font`
 
 **Files:**
-- Modify: `apps/web/app/layout.tsx`
+- Modify: `apps/web/src/app/layout.tsx`
 
 - [x] **Step 1: Install Geist**
 
@@ -756,9 +756,9 @@ pnpm --filter @lowlvl/web add geist
 
 > 💡 **Why the `geist` package and not `next/font/google`:** Geist is published as a Node package by Vercel that ships its own optimized font files. Loading via the package self-hosts them — no Google CDN request, no FOUT, zero CLS, and offline-friendly. `next/font/google` would proxy through Google's CDN, which we want to avoid both for privacy and for the cold-start path.
 
-- [ ] **Step 2: Replace `apps/web/app/layout.tsx`**
+- [x] **Step 2: Replace `apps/web/src/app/layout.tsx`**
 
-Open `apps/web/app/layout.tsx`. Replace its contents with:
+Open `apps/web/src/app/layout.tsx`. Replace its contents with:
 
 ```tsx
 import type { Metadata } from "next";
@@ -793,8 +793,8 @@ export default function RootLayout({
 
 > 💡 **Why `suppressHydrationWarning` on `<html>`:** when we add a theme toggle in a later sprint (or a system-preference-aware initial class), the server-rendered HTML may briefly differ from the client. This one prop on the html element is the documented Next.js way to silence that specific warning without papering over hydration bugs elsewhere.
 
-- [ ] **Step 3: Verify the fonts load**
-
+- [x] **Step 3: Verify the fonts load**
+i
 Run dev server:
 
 ```bash
@@ -805,7 +805,7 @@ Open http://localhost:3000, open DevTools → Network → filter "Font". You sho
 
 Stop the server.
 
-- [ ] **Test: Geist fonts load and apply**
+- [x] **Test: Geist fonts load and apply**
 
 ```bash
 pnpm --filter @lowlvl/web dev
@@ -818,7 +818,7 @@ Open http://localhost:3000 → DevTools:
 
 Stop the server (Ctrl-C).
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add .
@@ -830,11 +830,12 @@ git commit -m "feat(web): load Geist Sans + Geist Mono via next/font"
 ### Task 5 — Configure Tailwind v4 with locked design tokens
 
 **Files:**
-- Modify: `apps/web/app/globals.css`
+- Modify: `apps/web/src/app/globals.css`
+- Modify: `apps/web/src/app/page.tsx` (replace starter content so it doesn't paint over `body`)
 - Create: `apps/web/postcss.config.mjs` (if not auto-created)
 - Delete (if present): `apps/web/tailwind.config.ts` (Tailwind v4 uses CSS-first config)
 
-- [ ] **Step 1: Confirm Tailwind v4 is installed**
+- [x] **Step 1: Confirm Tailwind v4 is installed**
 
 ```bash
 cat apps/web/package.json | grep tailwindcss
@@ -846,7 +847,7 @@ Expected output includes `"tailwindcss": "^4.0.0"` (create-next-app should have 
 pnpm --filter @lowlvl/web add tailwindcss@latest @tailwindcss/postcss@latest
 ```
 
-- [ ] **Step 2: Ensure PostCSS is wired**
+- [x] **Step 2: Ensure PostCSS is wired**
 
 Create or verify `apps/web/postcss.config.mjs`:
 
@@ -860,11 +861,11 @@ const config = {
 export default config;
 ```
 
-- [ ] **Step 3: If a `tailwind.config.ts` exists, delete it**
+- [x] **Step 3: If a `tailwind.config.ts` exists, delete it**
 
 Tailwind v4's CSS-first approach makes JS config unnecessary for our needs. Remove `apps/web/tailwind.config.ts` (and `tailwind.config.js`) if either exists.
 
-- [ ] **Step 4: Replace `apps/web/app/globals.css` with the design-token system**
+- [x] **Step 4: Replace `apps/web/src/app/globals.css` with the design-token system**
 
 ```css
 @import "tailwindcss";
@@ -978,15 +979,37 @@ body::before {
 
 > 💡 **Why `color-scheme: dark`:** native form controls and scrollbars pick up dark styling automatically. Saves us per-component theming.
 
-- [ ] **Step 5: Verify Tailwind compiles by running dev**
+- [x] **Step 5: Replace the default starter `page.tsx` with a minimal placeholder**
+
+`create-next-app` ships a `page.tsx` whose root `<div>` and `<main>` paint `bg-zinc-50` and `bg-white` over the entire viewport (the included `dark:bg-black` variants don't fire — we never apply a `dark` class because the whole app *is* dark). That white container covers the deep near-black `body` background and almost the entire grain overlay, so the next step's visual check would fail even though Tailwind is compiling correctly.
+
+Replace `apps/web/src/app/page.tsx` with a minimal placeholder that lets the tokens show through:
+
+```tsx
+export default function Home() {
+  return (
+    <main className="flex min-h-screen items-center justify-center p-8">
+      <p className="font-mono text-sm text-foreground-muted">
+        LowLvl — design tokens online.
+      </p>
+    </main>
+  );
+}
+```
+
+This page is throwaway — Task 6 Step 5 replaces it again for the Button smoke test, and Task 7 Step 1 deletes it in favor of the `(marketing)` route group. We only need it to *not* paint over the body background during this step's visual check.
+
+> 💡 **Why no `bg-*` here:** `body` already has `bg-background text-foreground` from `layout.tsx`. Pages should layer content on top of that, not redefine the surface. This is the pattern every page in the app will follow.
+
+- [x] **Step 6: Verify Tailwind compiles by running dev**
 
 ```bash
 pnpm --filter @lowlvl/web dev
 ```
 
-Open http://localhost:3000. The starter page should now render on the deep near-black background. The grain overlay should be perceptible but subtle. Stop the server.
+Open http://localhost:3000. The entire viewport should now render on the deep near-black background, with the centered mono placeholder text in a muted grey. The grain overlay should be perceptible but subtle across the full page. Stop the server.
 
-- [ ] **Test: design tokens render**
+- [x] **Test: design tokens render**
 
 ```bash
 pnpm --filter @lowlvl/web dev
@@ -1000,7 +1023,7 @@ Open http://localhost:3000 → DevTools:
 
 Stop the server.
 
-- [ ] **Step 6: Commit**
+- [ ] **Step 7: Commit**
 
 ```bash
 git add .
@@ -1071,7 +1094,7 @@ pnpm biome check --write apps/web
 
 - [ ] **Step 5: Smoke-test Button by replacing the home page temporarily**
 
-Open `apps/web/app/page.tsx` (the default starter). Replace its contents with:
+Open `apps/web/src/app/page.tsx` (the default starter). Replace its contents with:
 
 ```tsx
 import { Button } from "@/components/ui/button";
@@ -1121,9 +1144,9 @@ git commit -m "feat(web): install shadcn/ui (button + card primitives)"
 ### Task 7 — Build the marketing landing page
 
 **Files:**
-- Create: `apps/web/app/(marketing)/layout.tsx`
-- Create: `apps/web/app/(marketing)/page.tsx`
-- Delete: `apps/web/app/page.tsx` (the default starter — we replaced its content in Task 6; now we move to route groups)
+- Create: `apps/web/src/app/(marketing)/layout.tsx`
+- Create: `apps/web/src/app/(marketing)/page.tsx`
+- Delete: `apps/web/src/app/page.tsx` (the default starter — we replaced its content in Task 6; now we move to route groups)
 - Create: `apps/web/components/marketing/hero.tsx`
 
 - [ ] **Step 1: Delete the default top-level page**
@@ -1131,12 +1154,12 @@ git commit -m "feat(web): install shadcn/ui (button + card primitives)"
 Route group `(marketing)` will own the landing page. Remove the root `app/page.tsx`:
 
 ```bash
-rm apps/web/app/page.tsx
+rm apps/web/src/app/page.tsx
 ```
 
 - [ ] **Step 2: Create the marketing route group layout**
 
-Create `apps/web/app/(marketing)/layout.tsx`:
+Create `apps/web/src/app/(marketing)/layout.tsx`:
 
 ```tsx
 export default function MarketingLayout({
@@ -1213,7 +1236,7 @@ export function Hero() {
 
 - [ ] **Step 4: Create the landing page**
 
-Create `apps/web/app/(marketing)/page.tsx`:
+Create `apps/web/src/app/(marketing)/page.tsx`:
 
 ```tsx
 import { Hero } from "@/components/marketing/hero";
@@ -1718,9 +1741,9 @@ git commit -m "feat(db): Drizzle schema for users + tracks/sections/lessons + pr
 **Files:**
 - Modify: `apps/web/package.json` (add `next-auth@beta`, `bcrypt-ts`)
 - Create: `apps/web/lib/auth/config.ts`
-- Create: `apps/web/app/api/auth/[...nextauth]/route.ts`
-- Create: `apps/web/app/auth/signin/page.tsx`
-- Create: `apps/web/middleware.ts`
+- Create: `apps/web/src/app/api/auth/[...nextauth]/route.ts`
+- Create: `apps/web/src/app/auth/signin/page.tsx`
+- Create: `apps/web/src/middleware.ts`
 
 - [ ] **Step 1: Install Auth.js v5**
 
@@ -1806,7 +1829,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
 - [ ] **Step 3: Wire the API route**
 
-Create `apps/web/app/api/auth/[...nextauth]/route.ts`:
+Create `apps/web/src/app/api/auth/[...nextauth]/route.ts`:
 
 ```ts
 import { handlers } from "@/lib/auth/config";
@@ -1834,7 +1857,7 @@ declare module "next-auth" {
 
 - [ ] **Step 5: Create the sign-in page**
 
-Create `apps/web/app/auth/signin/page.tsx`:
+Create `apps/web/src/app/auth/signin/page.tsx`:
 
 ```tsx
 import { redirect } from "next/navigation";
@@ -1883,7 +1906,7 @@ export default async function SignInPage() {
 
 - [ ] **Step 6: Add route-protecting middleware**
 
-Create `apps/web/middleware.ts`:
+Create `apps/web/src/middleware.ts`:
 
 ```ts
 import { auth } from "@/lib/auth/config";
@@ -2272,7 +2295,7 @@ git commit -m "feat(db): seed tracks + Learn C sections"
 **Files:**
 - Create: `apps/web/components/layout/navbar.tsx`
 - Create: `apps/web/components/layout/footer.tsx`
-- Create: `apps/web/app/(app)/layout.tsx`
+- Create: `apps/web/src/app/(app)/layout.tsx`
 
 - [ ] **Step 1: Build the navbar**
 
@@ -2343,7 +2366,7 @@ export function Footer() {
 
 - [ ] **Step 3: Build the auth-gated app layout**
 
-Create `apps/web/app/(app)/layout.tsx`:
+Create `apps/web/src/app/(app)/layout.tsx`:
 
 ```tsx
 import { redirect } from "next/navigation";
@@ -2396,7 +2419,7 @@ git commit -m "feat(web): auth-gated app shell with navbar and footer"
 **Files:**
 - Create: `apps/web/components/dashboard/track-card.tsx`
 - Create: `apps/web/components/dashboard/track-grid.tsx`
-- Create: `apps/web/app/(app)/dashboard/page.tsx`
+- Create: `apps/web/src/app/(app)/dashboard/page.tsx`
 
 - [ ] **Step 1: Build the track card**
 
@@ -2499,7 +2522,7 @@ export async function TrackGrid() {
 
 - [ ] **Step 3: Build the dashboard page**
 
-Create `apps/web/app/(app)/dashboard/page.tsx`:
+Create `apps/web/src/app/(app)/dashboard/page.tsx`:
 
 ```tsx
 import { TrackGrid } from "@/components/dashboard/track-grid";
